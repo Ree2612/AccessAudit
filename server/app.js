@@ -5,19 +5,27 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
-const allowedOrigins = (process.env.CLIENT_URL ?? 'http://localhost:5173')
+const normalizeOrigin = (origin) => origin.trim().replace(/\/+$/, '');
+const configuredOrigins = (process.env.CLIENT_URL ?? '')
   .split(',')
-  .map((origin) => origin.trim())
+  .map(normalizeOrigin)
   .filter(Boolean);
+const allowedOrigins = new Set([
+  'https://accessaudit-9cbn.vercel.app',
+  'http://localhost:5173',
+  ...configuredOrigins
+]);
 
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.has(normalizeOrigin(origin))) {
       callback(null, true);
       return;
     }
 
-    callback(new Error('Origin is not allowed by CORS.'));
+    const error = new Error('Origin is not allowed by CORS.');
+    error.status = 403;
+    callback(error);
   }
 }));
 app.use(express.json({ limit: '1mb' }));
