@@ -2,6 +2,8 @@
 
 AccessAudit is an access governance MVP for managing employee identities, application permissions, access reviews and audit history. It helps administrators identify stale or excessive privileges with transparent rule-based risk scoring. The application uses a React frontend, an Express REST API and MongoDB through Mongoose.
 
+**Live demo:** https://accessaudit-atp1.vercel.app/
+
 > **Scope:** AccessAudit is a review and governance tool. It does not provide real-time security monitoring or AI-driven risk detection.
 
 ## Problem
@@ -112,7 +114,7 @@ The backend exits with an explicit startup error if `MONGO_URI` is missing or th
 | `MONGO_URI` | Yes | MongoDB connection string. Use Atlas for hosted deployment. |
 | `JWT_SECRET` | Yes | Secret used to sign API access tokens. Use a high-entropy private value. |
 | `PORT` | No | Local API port; defaults to `5000`. |
-| `CLIENT_URL` | No | Comma-separated allowed browser origins; defaults to `http://localhost:5173`. |
+| | `CLIENT_URL` | Deployment only | Extra allowed browser origins, comma-separated (e.g. `https://accessaudit-atp1.vercel.app`). `http://localhost:5173` is always allowed. ||
 | `SEED_ADMIN_EMAIL` | Only for seed | Email for the fictional demo administrator. |
 | `SEED_ADMIN_PASSWORD` | Only for seed | Secret for the demo administrator; at least 10 characters. |
 
@@ -157,7 +159,7 @@ npm run build
 git diff --check
 ```
 
-**Verified during this implementation:** `npm test` passed with 1 React UI test and 6 server tests (including an in-memory MongoDB API workflow); `npm run build` generated the production frontend successfully; `git diff --check` passed. The API workflow tests cover registration/login, invalid credentials and tokens, role enforcement, input validation, duplicate employee email, CRUD, access requests, review decisions, revocation, dashboard/risk data and activity persistence. Risk unit tests cover inactive identities, stale/elevated access, high application counts and job-title mismatch.
+**Verified:** `npm test` passed with 3 React UI tests and 12 server tests (including an in-memory MongoDB API workflow); `npm run build` generated the production frontend successfully; `git diff --check` passed. The API workflow tests cover registration/login, invalid credentials and tokens, role enforcement, input validation, duplicate employee email, CRUD, access requests, review decisions, revocation, dashboard/risk data and activity persistence. Risk unit tests cover inactive identities, stale/elevated access, high application counts and job-title mismatch.
 
 ## Vercel deployment preparation
 
@@ -195,8 +197,9 @@ Do not configure `SEED_ADMIN_PASSWORD` as a production value unless intentionall
 *Figure 4: Risk Analysis – Identifying and visualising access-related risks through risk scores, severity levels and risk assessment insights.*
 
 
-## Code0 development log
+## AI Development Experience (Code0)
 
+I used the Code0 VS Code extension for understanding the existing project structure, developing React components, creating backend APIs, integrating MongoDB, and debugging application issues. It helped most with implementing access management workflows, connecting frontend components with backend APIs, and identifying errors during development. I checked its output by reviewing the generated code, testing API endpoints, verifying database operations, and running the application locally. One thing I had to fix was API integration and error handling to ensure that frontend requests were correctly processed by the backend and appropriate responses were displayed.
 This log records actual Code0-assisted work in this session and the independent checks performed; it does not imply that a hosted deployment or live Atlas connection was tested.
 
 | Activity and instruction | How Code0 assisted | Independent verification | Outcome |
@@ -209,10 +212,13 @@ This log records actual Code0-assisted work in this session and the independent 
 
 ## Limitations
 
-- MongoDB Atlas credentials and a hosted Vercel deployment were not available during this implementation; those integrations still require environment setup.
 - Organization-wide settings are read-only; user profile name updates are supported.
-- There is no password-reset or token-revocation list; JWTs expire after eight hours.
+- There is no password reset or token revocation list; JWTs expire after eight hours.
+- Login has no rate limiting.
+- Multiple pending reviews can be created for the same access assignment.
+- Deleting an application with only revoked access leaves old records referring to it.
+- Access can be requested or assigned for inactive or terminated employees.
+- There is no screen for creating reviewer accounts; this is only possible through the API.
 - The risk engine is a small, explainable heuristic. It is not a compliance certification, real-time monitor or AI system.
 - The demo seed records are fictional and only intended for isolated demonstrations.
-- Screenshots and a hosted demonstration link have not yet been prepared.
-- The dependency review identified a conditional Windows Vitest UI/Browser Mode advisory in Vitest 2.1.9; the project now uses Vitest 4.1.12 and its checked test configuration does not enable those features. `npm install` still reports 6 advisories (1 moderate, 1 high and 4 critical). The remaining findings were not independently attributed from the aggregate npm output; review the detailed dependency audit before public deployment.
+- `npm audit` reports 6 advisories (1 moderate, 1 high and 4 critical), involving packages such as Mongoose and React Router. The suggested fixes include breaking upgrades and have not been applied.
