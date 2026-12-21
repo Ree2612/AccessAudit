@@ -171,7 +171,29 @@ Do not configure `SEED_ADMIN_PASSWORD` as a production value unless intentionall
 
 ## Demonstration and screenshots
 
-No hosted demo or screenshots are included yet. Start the local app and capture the dashboard, employee directory, review decisions and risk register after loading fictional data with the seed command.
+### Dashboard
+<img width="1440" height="1486" alt="dashboard" src="https://github.com/user-attachments/assets/0ed22240-258e-4f02-8192-99a2de8ebd9b" />
+
+*Figure 1: AccessAudit dashboard displaying access governance statistics, risk insights and activity overview.*
+
+### Employee Management
+
+<img width="1440" height="1000" alt="employees" src="https://github.com/user-attachments/assets/4ef59654-79d0-475a-93ab-bd1720662767" />
+
+*Figure 2: Employee Management – Viewing and managing employee records, roles and organisational information.*
+
+### Access Reviews
+
+<img width="1440" height="1000" alt="access-reviews" src="https://github.com/user-attachments/assets/d4ba57aa-eed7-40c7-b34f-a7d639577cc0" />
+
+*Figure 3: Access Reviews – Reviewing user access permissions and managing access review decisions to support access governance and compliance.*
+
+### Risk Analysis
+
+<img width="1440" height="1600" alt="risk-analysis" src="https://github.com/user-attachments/assets/698b4670-e535-4549-af29-561473309ab5" />
+
+*Figure 4: Risk Analysis – Identifying and visualising access-related risks through risk scores, severity levels and risk assessment insights.*
+
 
 ## Code0 development log
 
